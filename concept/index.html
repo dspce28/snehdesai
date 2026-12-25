@@ -100,12 +100,6 @@ body.nav-open .drawer{opacity:1;visibility:visible;transform:none;transition:opa
 .cam img{display:block;width:100%;height:100%;max-width:none}
 .cam .sneh{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 100%}
 .drone{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity;background:var(--night)}
-/* concept-only control for comparing the three free drone clips */
-.clipsw{position:absolute;z-index:3;right:max(20px,env(safe-area-inset-right,0px));top:calc(11svh + 84px);display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:rgba(8,9,14,.8);box-shadow:inset 0 0 0 1px var(--hair-d);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
-.clipsw span{margin-right:6px}
-.clipsw button{height:36px;min-width:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ivory);font:500 12px var(--sans);letter-spacing:.04em;text-transform:none;cursor:pointer}
-.clipsw button[aria-pressed="true"]{background:var(--brass);color:#14110b}
-@media (max-width:760px){.clipsw span{display:none}.clipsw{padding:4px;top:auto;bottom:calc(11svh + 86px)}.clipsw button{padding:0 10px}}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,14,.6) 0%,rgba(8,9,14,0) 22%,rgba(8,9,14,0) 62%,rgba(8,9,14,.85) 100%)}
 .tshade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(8,9,14,.88) 0%,rgba(8,9,14,.55) 28%,rgba(8,9,14,0) 48%)}
 .bars i{position:absolute;left:0;right:0;height:11svh;background:#000;will-change:transform}
@@ -354,12 +348,12 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
   <section class="flight" id="flight" aria-labelledby="heroTitle">
     <div class="stick">
       <div class="cam" id="cam"><img src="img/city.webp" alt="Marine Drive and the Queen's Necklace in Mumbai at dusk" fetchpriority="high"><img class="sneh" id="snehLayer" src="img/sneh.webp" alt="Sneh Desai seen from behind with both arms raised"></div>
-      <video class="drone" id="drone" muted loop playsinline preload="auto" poster="img/mumbai-poster.webp" aria-label="Drone footage over the Worli towers and the Bandra-Worli Sea Link in Mumbai at dusk"></video>
+      <video class="drone" id="drone" muted loop playsinline preload="auto" poster="img/coast-poster.webp" aria-label="Drone footage of the Bandra-Worli Sea Link along the Mumbai coast at dusk"></video>
       <div class="shade"></div><div class="tshade" id="tshade"></div>
       <div class="bars" aria-hidden="true"><i class="t" id="barT"></i><i class="b" id="barB"></i></div>
       <div class="presents" id="presents" aria-hidden="true"><span class="label">Sneh Desai presents</span></div>
       <div class="caps" aria-hidden="true">
-        <p class="cap" data-in="0.02" data-out="0.22"><span class="label">Mumbai</span><b id="clipCap">Worli and the Sea Link</b></p>
+        <p class="cap" data-in="0.02" data-out="0.22"><span class="label">Mumbai</span><b>The Sea Link at dusk</b></p>
         <p class="cap" data-in="0.23" data-out="0.43"><span class="label">25 – 27 December 2026</span><b>Jio World Convention Centre</b></p>
         <p class="cap" data-in="0.45" data-out="0.62"><span class="label">The signature event</span><b>Three days, live</b></p>
       </div>
@@ -370,7 +364,6 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
         <div class="ctas"><a class="btn btn-brass" href="#programmes">Explore programmes</a><a class="btn btn-line" href="#lessons" data-scroll="lessons">10 free lessons</a></div>
       </div></div></div>
       <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
-      <div class="clipsw" id="clipsw" role="group" aria-label="Compare footage"><span>Compare footage</span></div>
     </div>
   </section>
   <div class="mob-after"><div class="wrap">
@@ -556,7 +549,7 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
     <div><h4>Legal</h4><ul><li>Terms &amp; Conditions</li><li>Privacy Policy</li><li>Refund &amp; Replacement</li></ul></div>
   </div>
   <p class="fbig" aria-hidden="true">Sneh <em>Desai</em></p>
-  <div class="fbase"><span>© 2026 Sneh Academic Services Pvt. Ltd.</span><span id="clipCredit">Drone footage: Rajkumarrr comics on Pexels</span><span class="concept">Website concept · for discussion</span></div>
+  <div class="fbase"><span>© 2026 Sneh Academic Services Pvt. Ltd.</span><span>Drone footage: Rajkumarrr comics on Pexels</span><span class="concept">Website concept · for discussion</span></div>
 </div></footer>
 
 <script>
@@ -630,7 +623,7 @@ function draw(p){
   const r=clamp((p-.63)/.24,0,1), lift=r<.8?(1-Math.pow(1-r/.8,3))*1.025:1.025-.025*ease((r-.8)/.2);
   sneh.style.opacity=clamp((p-.63)/.05,0,1).toFixed(3); sneh.style.transform=`translate3d(0,${((1-lift)*62).toFixed(2)}%,0)`;
   const bar=1-ease(clamp(p/.18,0,1)); barT.style.transform=barB.style.transform=`scaleY(${bar.toFixed(3)})`;
-  const v=1-ease(clamp((p-.42)/.1,0,1)); drone.style.opacity=v.toFixed(3); clipsw.style.opacity=v.toFixed(3); clipsw.style.visibility=v>0?'visible':'hidden';
+  const v=1-ease(clamp((p-.42)/.1,0,1)); drone.style.opacity=v.toFixed(3);
   if(v<=0&&!drone.paused) drone.pause(); else if(v>0&&drone.paused&&!reduceMo) drone.play().catch(()=>{});
   cue.style.opacity=(1-clamp(p/.05,0,1)).toFixed(3); presents.style.opacity=(1-clamp(p/.08,0,1)).toFixed(3);
 }
@@ -651,26 +644,8 @@ function syncFlight(){
   cur=target=reduceMo?1:clamp((scrollY-top0)/span,0,1); draw(cur);
 }
 // lighter file on phones; no autoplay for people who prefer reduced motion
-const CLIPS=[
-  {id:'towers',n:'Sea Link towers',f:'mumbai',cap:'Worli and the Sea Link',by:'Rajkumarrr comics'},
-  {id:'coast',n:'Sea Link coast',f:'coast',cap:'The Sea Link at dusk',by:'Rajkumarrr comics'},
-  {id:'night',n:'Skyline at night',f:'night',cap:'The city at night',by:'Vinay Mayekar'}
-];
-const clipsw=document.getElementById('clipsw');
-clipsw.insertAdjacentHTML('beforeend',CLIPS.map((c,i)=>`<button type="button" data-i="${i}" aria-label="${c.n}" title="${c.n}">${i+1}</button>`).join(''));
-function useClip(i){
-  const c=CLIPS[i];
-  drone.poster=`img/${c.f}-poster.webp`;
-  drone.src=`video/${c.f}-${innerWidth<900?720:1080}.mp4`;
-  document.getElementById('clipCap').textContent=c.cap;
-  document.getElementById('clipCredit').textContent=`Drone footage: ${c.by} on Pexels`;
-  clipsw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
-  try{localStorage.setItem('concept-clip',c.id)}catch(e){}
-  if(!reduceMo&&+drone.style.opacity!==0) drone.play().catch(()=>{});
-}
-clipsw.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) useClip(+b.dataset.i);});
-let saved=0; try{saved=Math.max(0,CLIPS.findIndex(c=>c.id===localStorage.getItem('concept-clip')))}catch(e){}
-useClip(saved);
+drone.src=`video/coast-${innerWidth<900?720:1080}.mp4`;
+if(!reduceMo){ drone.play().catch(()=>{}); }
 addEventListener('scroll',onFlightScroll,{passive:true});
 addEventListener('resize',()=>{ if(innerWidth!==lastW){ measure(); draw(cur); } });  // ignore height-only changes from the phone's address bar
 if(camImg.complete) syncFlight(); else camImg.addEventListener('load',syncFlight,{once:true});
