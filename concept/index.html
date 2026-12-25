@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sneh Desai Website Concept</title>
-<meta name="claude:search" content="A clickable website concept for a life coach and author: a scroll-driven drone flight over a seafront city at dusk that ends on the coach with arms raised under the headline Change Your Life, then pages for a sold-out signature event with a waitlist, the story, nine programmes and a book library. Dark night chapters alternate with ivory ones, set in a high-contrast serif with brass accents.">
+<meta name="claude:search" content="A clickable website concept for a life coach and author: drone footage over a seafront city at dusk that dissolves into a scroll-driven camera move that ends on the coach with arms raised under the headline Change Your Life, then pages for a sold-out signature event with a waitlist, the story, nine programmes and a book library. Dark night chapters alternate with ivory ones, set in a high-contrast serif with brass accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +99,7 @@ body.nav-open .drawer{opacity:1;visibility:visible;transform:none;transition:opa
 .cam{position:absolute;left:50%;top:50%;will-change:transform;transform-origin:50% 50%}
 .cam img{display:block;width:100%;height:100%;max-width:none}
 .cam .sneh{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 100%}
+.drone{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity;background:var(--night)}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,14,.6) 0%,rgba(8,9,14,0) 22%,rgba(8,9,14,0) 62%,rgba(8,9,14,.85) 100%)}
 .tshade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(8,9,14,.88) 0%,rgba(8,9,14,.55) 28%,rgba(8,9,14,0) 48%)}
 .bars i{position:absolute;left:0;right:0;height:11svh;background:#000;will-change:transform}
@@ -347,13 +348,14 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
   <section class="flight" id="flight" aria-labelledby="heroTitle">
     <div class="stick">
       <div class="cam" id="cam"><img src="img/city.webp" alt="Marine Drive and the Queen's Necklace in Mumbai at dusk" fetchpriority="high"><img class="sneh" id="snehLayer" src="img/sneh.webp" alt="Sneh Desai seen from behind with both arms raised"></div>
+      <video class="drone" id="drone" muted loop playsinline preload="auto" poster="img/mumbai-poster.webp" aria-label="Drone footage over the Worli towers and the Bandra-Worli Sea Link in Mumbai at dusk"></video>
       <div class="shade"></div><div class="tshade" id="tshade"></div>
       <div class="bars" aria-hidden="true"><i class="t" id="barT"></i><i class="b" id="barB"></i></div>
       <div class="presents" id="presents" aria-hidden="true"><span class="label">Sneh Desai presents</span></div>
       <div class="caps" aria-hidden="true">
-        <p class="cap" data-in="0.02" data-out="0.27"><span class="label">Mumbai</span><b>Marine Drive at dusk</b></p>
-        <p class="cap" data-in="0.29" data-out="0.53"><span class="label">25 – 27 December 2026</span><b>Jio World Convention Centre</b></p>
-        <p class="cap" data-in="0.55" data-out="0.72"><span class="label">The signature event</span><b>Three days, live</b></p>
+        <p class="cap" data-in="0.02" data-out="0.22"><span class="label">Mumbai</span><b>Worli and the Sea Link</b></p>
+        <p class="cap" data-in="0.23" data-out="0.43"><span class="label">25 – 27 December 2026</span><b>Jio World Convention Centre</b></p>
+        <p class="cap" data-in="0.45" data-out="0.62"><span class="label">The signature event</span><b>Three days, live</b></p>
       </div>
       <div class="ftitle" id="ftitle"><div class="wrap" style="width:100%"><div class="copy">
         <div class="eyebrow label">Life coach · Author · Mentor</div>
@@ -547,7 +549,7 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
     <div><h4>Legal</h4><ul><li>Terms &amp; Conditions</li><li>Privacy Policy</li><li>Refund &amp; Replacement</li></ul></div>
   </div>
   <p class="fbig" aria-hidden="true">Sneh <em>Desai</em></p>
-  <div class="fbase"><span>© 2026 Sneh Academic Services Pvt. Ltd.</span><span class="concept">Website concept · for discussion</span></div>
+  <div class="fbase"><span>© 2026 Sneh Academic Services Pvt. Ltd.</span><span>Drone footage: Rajkumarrr comics on Pexels</span><span class="concept">Website concept · for discussion</span></div>
 </div></footer>
 
 <script>
@@ -586,12 +588,12 @@ document.getElementById('fullShelf').innerHTML=BOOKS.map(book).join('');
 /* ---------- the flight ---------- */
 const flight=document.getElementById('flight'), cam=document.getElementById('cam'), camImg=cam.querySelector('img');
 const caps=[...document.querySelectorAll('.cap')], ftitle=document.getElementById('ftitle'), tshade=document.getElementById('tshade');
-const sneh=document.getElementById('snehLayer'), barT=document.getElementById('barT'), barB=document.getElementById('barB'), cue=document.getElementById('cue'), presents=document.getElementById('presents');
+const drone=document.getElementById('drone'), sneh=document.getElementById('snehLayer'), barT=document.getElementById('barT'), barB=document.getElementById('barB'), cue=document.getElementById('cue'), presents=document.getElementById('presents');
 const IMG_R=2000/1412;
 const reduceMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // camera keyframes: scale, focus point (fraction of the photo) and a slight drone bank
-const PATH_WIDE=[{p:0,s:2.7,x:.17,y:.62,r:-2.4},{p:.3,s:2.3,x:.46,y:.55,r:-1.2},{p:.56,s:1.85,x:.72,y:.48,r:.8},{p:.8,s:1.25,x:.4,y:.5,r:0},{p:1,s:1.25,x:.4,y:.5,r:0}];
-const PATH_TALL=[{p:0,s:2.3,x:.16,y:.6,r:-2.4},{p:.3,s:1.9,x:.46,y:.55,r:-1.2},{p:.56,s:1.55,x:.74,y:.48,r:.8},{p:.8,s:1,x:.505,y:.5,r:0},{p:1,s:1,x:.505,y:.5,r:0}];
+const PATH_WIDE=[{p:0,s:2.5,x:.3,y:.58,r:-1.6},{p:.42,s:2.3,x:.4,y:.56,r:-1.2},{p:.6,s:1.85,x:.7,y:.48,r:.8},{p:.8,s:1.25,x:.4,y:.5,r:0},{p:1,s:1.25,x:.4,y:.5,r:0}];
+const PATH_TALL=[{p:0,s:2.2,x:.3,y:.58,r:-1.6},{p:.42,s:2,x:.4,y:.56,r:-1.2},{p:.6,s:1.55,x:.72,y:.48,r:.8},{p:.8,s:1,x:.505,y:.5,r:0},{p:1,s:1,x:.505,y:.5,r:0}];
 let vw=0,vh=0,W=0,H=0,top0=0,span=1,cur=0,target=0,running=false,lastW=0;
 const ease=t=>t*t*(3-2*t), clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function measure(){
@@ -618,9 +620,11 @@ function draw(p){
   ftitle.style.opacity=t.toFixed(3); ftitle.style.transform=`translate3d(0,${((1-t)*24).toFixed(1)}px,0)`; ftitle.classList.toggle('live',t>.5);
   tshade.style.opacity=t.toFixed(3);
   // Sneh rises into frame as the camera settles, overshoots a touch and lands
-  const r=clamp((p-.6)/.26,0,1), lift=r<.8?(1-Math.pow(1-r/.8,3))*1.025:1.025-.025*ease((r-.8)/.2);
-  sneh.style.opacity=clamp((p-.6)/.06,0,1).toFixed(3); sneh.style.transform=`translate3d(0,${((1-lift)*62).toFixed(2)}%,0)`;
+  const r=clamp((p-.63)/.24,0,1), lift=r<.8?(1-Math.pow(1-r/.8,3))*1.025:1.025-.025*ease((r-.8)/.2);
+  sneh.style.opacity=clamp((p-.63)/.05,0,1).toFixed(3); sneh.style.transform=`translate3d(0,${((1-lift)*62).toFixed(2)}%,0)`;
   const bar=1-ease(clamp(p/.18,0,1)); barT.style.transform=barB.style.transform=`scaleY(${bar.toFixed(3)})`;
+  const v=1-ease(clamp((p-.42)/.1,0,1)); drone.style.opacity=v.toFixed(3);
+  if(v<=0&&!drone.paused) drone.pause(); else if(v>0&&drone.paused&&!reduceMo) drone.play().catch(()=>{});
   cue.style.opacity=(1-clamp(p/.05,0,1)).toFixed(3); presents.style.opacity=(1-clamp(p/.08,0,1)).toFixed(3);
 }
 function tick(){
@@ -639,6 +643,9 @@ function syncFlight(){
   measure();
   cur=target=reduceMo?1:clamp((scrollY-top0)/span,0,1); draw(cur);
 }
+// lighter file on phones; no autoplay for people who prefer reduced motion
+drone.src=innerWidth<900?'video/mumbai-720.mp4':'video/mumbai-1080.mp4';
+if(!reduceMo){ drone.play().catch(()=>{}); }
 addEventListener('scroll',onFlightScroll,{passive:true});
 addEventListener('resize',()=>{ if(innerWidth!==lastW){ measure(); draw(cur); } });  // ignore height-only changes from the phone's address bar
 if(camImg.complete) syncFlight(); else camImg.addEventListener('load',syncFlight,{once:true});
