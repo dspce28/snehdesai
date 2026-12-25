@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sneh Desai Website Concept</title>
-<meta name="claude:search" content="A clickable website concept for a life coach and author: drone footage over a seafront city at dusk that dissolves into a scroll-driven camera move that ends on the coach with arms raised under the headline Change Your Life, then pages for a sold-out signature event with a waitlist, the story, nine programmes and a book library. Dark night chapters alternate with ivory ones, set in a high-contrast serif with brass accents.">
+<meta name="claude:search" content="A clickable website concept for a life coach and author: drone footage over a seafront city at dusk that dissolves into a scroll-driven camera move that ends on the coach with arms raised under the headline Change Your Life, then pages for an events calendar, a sold-out signature event with a waitlist, the story, nine programmes, a book library with a product page and cart, and contact with FAQs. Dark night chapters alternate with ivory ones, set in a high-contrast serif with brass accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,8 @@ body.nav-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 body.nav-open .drawer{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .3s ease}
 .drawer a:not(.btn){font-family:var(--serif);font-size:38px;line-height:1.3;border-bottom:1px solid var(--hair-d);padding:8px 0}
 .drawer .btn{margin-top:28px;align-self:flex-start}
-@media (max-width:980px){.menu,.top .btn{display:none}.burger{display:block}}
+@media (max-width:1180px){.menu,.top .btn{display:none}.burger{display:block}}
+.menu a,.top .btn{white-space:nowrap}
 
 /* ---------- views ---------- */
 .view[hidden]{display:none!important}
@@ -302,6 +303,102 @@ body.nav-open .drawer{opacity:1;visibility:visible;transform:none;transition:opa
 .shelf.full{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:48px}
 @media (max-width:900px){.shelf.full{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* ---------- header cart ---------- */
+.cartbtn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ivory);cursor:pointer;font:500 13px var(--sans)}
+.cartbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.cartbtn span{min-width:20px;height:20px;border-radius:999px;background:var(--brass);color:#14110b;font-size:11px;display:grid;place-items:center;padding:0 5px}
+@media (max-width:1180px){.cartbtn{margin-left:auto}.burger{margin-left:0}}
+
+/* ---------- events ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--hair-l);background:transparent;color:var(--ink);font:400 13px var(--sans);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.evlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px 32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--hair-l)}
+.ev .when b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
+.ev .when span{display:block;margin-top:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.ev h3{font-size:clamp(26px,2.8vw,38px);line-height:1.05}
+.ev .meta{margin:8px 0 0;color:var(--stone);font-size:15px}
+.ev .act{display:flex;align-items:center;gap:14px;justify-content:flex-end;flex-wrap:wrap}
+.ev .btn{height:44px;padding:0 20px;font-size:11px}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--hair-l);color:var(--stone)}
+.chip.out{border-color:var(--brass);color:#8a6a33}
+.ev[hidden]{display:none}
+@media (max-width:760px){.ev{grid-template-columns:1fr}.ev .act{justify-content:flex-start}}
+
+/* ---------- book page ---------- */
+.bookpage{padding-top:clamp(120px,14vw,170px)}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pdp-cover{aspect-ratio:4/5;background:var(--paper-2);display:grid;place-items:center}
+.pdp-cover .vol{width:46%}
+.pdp-cover .vol b{font-size:clamp(22px,2.6vw,34px)}
+.pdp-cover .vol small{font-size:9px}
+.back{display:inline-block;color:#8a6a33;margin-bottom:22px}
+.pdp h1{font-size:clamp(44px,5.4vw,80px);line-height:.95}
+.pdp .by{margin:14px 0 26px;color:var(--stone)}
+.pdp-price{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.pdp-price b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
+.pdp-price span{color:var(--stone);font-size:15px}
+.pdp-buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:32px}
+.qty{display:inline-flex;align-items:center;height:50px;border:1px solid var(--hair-l);border-radius:999px}
+.qty button{width:48px;height:48px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
+.qty output{min-width:28px;text-align:center;font-size:16px}
+.pdp-facts{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:0;padding-top:22px;border-top:1px solid var(--hair-l);font-size:15px}
+.pdp-facts dt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);padding-top:3px}
+.pdp-facts dd{margin:0}
+@media (max-width:860px){.pdp{grid-template-columns:1fr}.pdp-cover{aspect-ratio:4/3}.pdp-cover .vol{width:30%}}
+
+/* ---------- cart drawer: transform only, no blur ---------- */
+.cart-scrim{position:fixed;inset:0;z-index:70;background:rgba(8,9,14,.55)}
+.cart{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(420px,100vw);background:var(--paper);color:var(--ink);display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 22px) max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) 24px;transform:translateX(102%);transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
+body.cart-open .cart{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--hair-l)}
+.cart-head h2{font-size:34px}.cart-head h2 em{color:#8a6a33}
+.xbtn{width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}
+.cart-items{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+.ci{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair-l)}
+.ci .vol{width:56px;padding:6px;box-shadow:4px 6px 12px -6px rgba(0,0,0,.5)}
+.ci .vol b{font-size:8px}.ci .vol small{display:none}
+.ci h3{font-size:19px;line-height:1.1}
+.ci .qty{height:36px;margin-top:8px}.ci .qty button{width:34px;height:34px;font-size:16px}
+.ci .r{text-align:right}.ci .r b{display:block;font-weight:500}
+.ci .rm{margin-top:8px;border:0;background:transparent;color:var(--stone);font:400 13px var(--sans);text-decoration:underline;cursor:pointer;padding:6px 0}
+.cart-empty{flex:1;padding-top:28px;color:var(--stone)}
+.cart-foot{padding-top:18px;border-top:1px solid var(--hair-l);display:grid;gap:14px}
+.cart-sub{display:flex;justify-content:space-between;font-size:17px}
+.cart-sub b{font-family:var(--serif);font-weight:400;font-size:26px}
+.cart .ok{color:#8a6a33;text-align:left}
+
+/* ---------- contact ---------- */
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:72px}
+.line{border-top:1px solid var(--ink);padding-top:18px}
+.line b{display:block;font-family:var(--sans);font-weight:400;font-size:clamp(20px,1.8vw,24px);letter-spacing:.01em;margin:10px 0 6px;overflow-wrap:anywhere}
+.line p{margin:0;color:var(--stone);font-size:14px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.cform,.faq{min-width:0}
+.cform h2,.faq h2{font-size:clamp(36px,4vw,56px);margin-bottom:28px}
+.cform h2 em,.faq h2 em{color:#8a6a33}
+.cform{display:grid;gap:18px}
+.cform label{display:grid;gap:6px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
+.cform input,.cform select,.cform textarea{font:300 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--hair-l);border-radius:0;padding:10px 0;text-transform:none;letter-spacing:0}
+.cform textarea{resize:vertical;border:1px solid var(--hair-l);padding:12px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink)}
+.cform .btn{justify-self:start}
+.cform .ok{text-align:left;color:#8a6a33}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.faq details{border-top:1px solid var(--hair-l)}
+.faq details:last-child{border-bottom:1px solid var(--hair-l)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;font-family:var(--serif);font-size:21px;line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:var(--sans);font-size:22px;color:#8a6a33;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--stone);max-width:56ch}
+.faq a{text-decoration:underline}
+@media (max-width:960px){.lines{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.lines{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
 /* footer */
 footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:72px 32px}
 .fgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:36px}
@@ -329,16 +426,19 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
     <a class="mark" href="#home">SNEH DESAI</a>
     <nav class="menu" aria-label="Primary">
       <a href="#programmes">Programmes</a>
+      <a href="#events">Events</a>
       <a href="#signature-event">Change Your Life</a>
       <a href="#story">The Story</a>
       <a href="#library">Library</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart" aria-controls="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cartCount">0</span></button>
     <a class="btn btn-brass" href="#signature-event">Join the waitlist</a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
   </div>
 </header>
 <nav class="drawer" id="drawer" aria-label="Mobile">
-  <a href="#home">Home</a><a href="#programmes">Programmes</a><a href="#signature-event">Change Your Life</a><a href="#story">The Story</a><a href="#library">Library</a>
+  <a href="#home">Home</a><a href="#programmes">Programmes</a><a href="#events">Events</a><a href="#signature-event">Change Your Life</a><a href="#story">The Story</a><a href="#library">Library</a><a href="#contact">Contact</a>
   <a class="btn btn-brass" href="#signature-event">Join the waitlist</a>
 </nav>
 
@@ -539,12 +639,101 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
   </div></section>
   <section class="chapter paper"><div class="wrap"><div class="shelf full" id="fullShelf"></div></div></section>
 </div>
+
+<!-- ================= EVENTS ================= -->
+<div class="view" data-view="events" hidden>
+  <section class="pagehead night"><div class="wrap">
+    <div class="crumb label">Events</div>
+    <h1>Where to <em>meet Sneh</em></h1>
+    <p>Live seminars, certifications and residential programmes, all in one calendar. Each one books on its own page.</p>
+  </div></section>
+  <section class="chapter paper"><div class="wrap">
+    <div class="filters" id="evFilters" role="group" aria-label="Filter events"></div>
+    <ol class="evlist" id="evList"></ol>
+    <p class="note">Concept note: in the live site, each programme's next dates come from its own booking page.</p>
+  </div></section>
+</div>
+
+<!-- ================= BOOK ================= -->
+<div class="view" data-view="book" hidden>
+  <section class="chapter paper bookpage"><div class="wrap pdp">
+    <div class="pdp-cover" id="pdpCover"></div>
+    <div class="pdp-info">
+      <a class="crumb label back" href="#library">← Library</a>
+      <h1 id="pdpTitle"></h1>
+      <p class="by">Sneh Desai</p>
+      <div class="pdp-price"><b id="pdpPrice"></b><span id="pdpMrp"></span></div>
+      <div class="pdp-buy">
+        <div class="qty" role="group" aria-label="Quantity"><button type="button" id="qMinus" aria-label="One fewer">−</button><output id="qVal" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="One more">+</button></div>
+        <button class="btn btn-brass" type="button" id="pdpAdd">Add to cart</button>
+        <button class="btn btn-line" type="button" id="pdpBuy">Buy now</button>
+      </div>
+      <dl class="pdp-facts"><dt>Author</dt><dd>Sneh Desai</dd><dt>Type</dt><dd id="pdpKind"></dd><dt>Returns</dt><dd>As set out in the Refund &amp; Replacement Policy</dd></dl>
+      <p class="note">Concept note: the description, images and stock come from the WooCommerce store in the build. Checkout stays on WooCommerce.</p>
+    </div>
+  </div></section>
+  <section class="chapter paper" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>More from <em>the library</em></h2><a class="link" href="#library">All titles →</a></div>
+    <div class="shelf" id="moreShelf"></div>
+  </div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view" data-view="contact" hidden>
+  <section class="pagehead night"><div class="wrap">
+    <div class="crumb label">Contact</div>
+    <h1>We're here <em>to help</em></h1>
+    <p>Call the line that fits, write to us, or send a message below. The team answers Monday to Saturday, 10:00 AM to 6:30 PM IST.</p>
+  </div></section>
+  <section class="chapter paper"><div class="wrap">
+    <div class="lines">
+      <div class="line"><span class="label muted">General support</span><b>+91&nbsp;99040&nbsp;04444</b><p>For existing customers</p></div>
+      <div class="line"><span class="label muted">Product enquiries</span><b>+91&nbsp;99040&nbsp;04445</b><p>Books, journals and orders</p></div>
+      <div class="line"><span class="label muted">Event enquiries</span><b>+91&nbsp;99040&nbsp;04446</b><p>Change Your Life and other events</p></div>
+      <div class="line"><span class="label muted">Email</span><b>support@snehworld.com</b><p>Mon–Sat, 10:00 AM – 6:30 PM IST</p></div>
+    </div>
+    <div class="contact-grid">
+      <form class="cform" data-form="contact" novalidate>
+        <h2>Send a <em>message</em></h2>
+        <div class="row2">
+          <label for="cName">Name<input id="cName" autocomplete="name" placeholder="Your name"></label>
+          <label for="cPhone">Mobile<input id="cPhone" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+        </div>
+        <label for="cEmail">Email<input id="cEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label for="cTopic">About<select id="cTopic"><option>Events</option><option>Books and orders</option><option>Programmes</option><option>Media and speaking</option><option>Something else</option></select></label>
+        <label for="cMsg">Message<textarea id="cMsg" rows="5" placeholder="How can we help?"></textarea></label>
+        <button class="btn btn-brass" type="submit">Send message</button>
+        <p class="ok" role="status"></p>
+      </form>
+      <div class="faq">
+        <h2>Common <em>questions</em></h2>
+        <details><summary>Can I still get a seat for Change Your Life in Mumbai?</summary><p>The December 2026 edition is sold out. Join the waitlist on the <a href="#signature-event">event page</a> to hear first if seats are released, and to get early access to the next edition.</p></details>
+        <details><summary>Where and when is Change Your Life Mumbai?</summary><p>25 to 27 December 2026, at the Jio World Convention Centre in Bandra Kurla Complex, Mumbai.</p></details>
+        <details><summary>Which number should I call?</summary><p>Event questions: +91 99040 04446. Books and orders: +91 99040 04445. Existing customers: +91 99040 04444.</p></details>
+        <details><summary>When is the team available?</summary><p>Monday to Saturday, 10:00 AM to 6:30 PM IST.</p></details>
+        <details><summary>How do refunds and replacements work?</summary><p>They are set out in the Refund &amp; Replacement Policy, linked in the footer of every page.</p></details>
+        <details><summary>Where can I buy Sneh's books?</summary><p>In the <a href="#library">Library</a>. Checkout runs on the existing store, so orders, payments and GST invoices work as they do today.</p></details>
+      </div>
+    </div>
+  </div></section>
+</div>
 </main>
 
+<div class="cart-scrim" id="cartScrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Cart" aria-hidden="true">
+  <div class="cart-head"><h2>Your <em>cart</em></h2><button class="xbtn" id="cartClose" type="button" aria-label="Close cart">×</button></div>
+  <ul class="cart-items" id="cartItems"></ul>
+  <div class="cart-empty" id="cartEmpty"><p>Your cart is empty.</p><a class="link" href="#library">Browse the library →</a></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-sub"><span>Subtotal</span><b id="cartSub">₹0</b></div>
+    <button class="btn btn-brass" type="button" id="cartCheckout">Checkout</button>
+    <p class="ok" id="cartMsg" role="status"></p>
+  </div>
+</aside>
 <footer><div class="wrap">
   <div class="fgrid">
     <div><h4>Customer support</h4><ul><li>General support: +91 99040 04444</li><li>Product enquiries: +91 99040 04445</li><li>Event enquiries: +91 99040 04446</li><li>support@snehworld.com</li><li>Mon–Sat, 10:00 AM – 6:30 PM IST</li></ul></div>
-    <div><h4>Explore</h4><ul><li><a href="#programmes">Programmes</a></li><li><a href="#signature-event">Change Your Life</a></li><li><a href="#story">The Story</a></li><li><a href="#library">Library</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#programmes">Programmes</a></li><li><a href="#events">Events</a></li><li><a href="#signature-event">Change Your Life</a></li><li><a href="#story">The Story</a></li><li><a href="#library">Library</a></li><li><a href="#contact">Contact</a></li></ul></div>
     <div><h4>Follow</h4><ul><li>Instagram</li><li>YouTube</li><li>Facebook</li><li>LinkedIn</li></ul></div>
     <div><h4>Legal</h4><ul><li>Terms &amp; Conditions</li><li>Privacy Policy</li><li>Refund &amp; Replacement</li></ul></div>
   </div>
@@ -567,20 +756,81 @@ const PROGRAMMES=[
   {g:'Health',n:'Ultimate Health Programme',f:'Health · waitlist',d:'Build consistent routines.',url:'#'}
 ];
 const BOOKS=[
-  {t:'Change Your Life',k:'Book',p:'₹299',c:'v1'},
-  {t:'Financial Azadi',k:'Book',p:'₹399',c:'v2'},
-  {t:'Get Rich Slow, But For Sure!',k:'Book',p:'₹499',c:'v3'},
-  {t:'Gratitude Journal',k:'Journal',p:'₹499',c:'v4'},
-  {t:'Ultimate Secrets To Wealth',k:'Book',p:'₹399',c:'v2'},
-  {t:'Holistic Health',k:'Book',p:'₹299',c:'v1'},
-  {t:'CYL Productivity Diary',k:'Diary',p:'₹799',c:'v4'},
-  {t:'Love & Life',k:'Book',p:'₹599',c:'v3'}
+  {t:'Change Your Life',k:'Book',p:'₹299',v:299,m:499,c:'v1'},
+  {t:'Financial Azadi',k:'Book',p:'₹399',v:399,m:499,c:'v2'},
+  {t:'Get Rich Slow, But For Sure!',k:'Book',p:'₹499',v:499,m:999,c:'v3'},
+  {t:'Gratitude Journal',k:'Journal',p:'₹499',v:499,m:599,c:'v4'},
+  {t:'Ultimate Secrets To Wealth',k:'Book',p:'₹399',v:399,m:899,c:'v2'},
+  {t:'Holistic Health',k:'Book',p:'₹299',v:299,m:599,c:'v1'},
+  {t:'CYL Productivity Diary',k:'Diary',p:'₹799',v:799,m:1999,c:'v4'},
+  {t:'Love & Life',k:'Book',p:'₹599',v:599,m:0,c:'v3'}
 ];
+const EVENTS=[
+  {n:'Change Your Life',g:'live',f:'Live seminar · 3 days',where:'Jio World Convention Centre, Mumbai',d:'25–27',mo:'Dec 2026',st:'out',cta:'Join the waitlist',url:'#signature-event'},
+  {n:'Magic of Manifestation',g:'live',f:'Live seminar',where:'Physical event',d:'TBA',mo:'Next dates',st:'soon',cta:'Get notified',url:'#contact'},
+  {n:'Super Preneur',g:'online',f:'Sales and marketing · live and online',where:'Physical and online',d:'TBA',mo:'See dates',st:'open',cta:'See dates',url:'https://sp.snehdesai.com'},
+  {n:'Life Coach Certification',g:'cert',f:'Certification',where:'Physical event',d:'TBA',mo:'See dates',st:'open',cta:'See dates',url:'https://lc.snehdesai.com'},
+  {n:'Ultimate Life Bootcamp',g:'res',f:'Residential retreat',where:'Goa',d:'TBA',mo:'See dates',st:'open',cta:'See dates',url:'https://ulb.snehdesai.com'},
+  {n:'Travel & Transform 3.0',g:'res',f:'Residential travel programme',where:'Residential',d:'TBA',mo:'See dates',st:'open',cta:'See dates',url:'https://tt.snehdesai.com'},
+  {n:'Everest Base Camp',g:'res',f:'Expedition',where:'Everest Base Camp, Nepal',d:'TBA',mo:'Next dates',st:'soon',cta:'Get notified',url:'#contact'}
+];
+const ST={out:['Sold out','chip out'],soon:['Dates soon','chip'],open:['Booking open','chip']};
+const EVF=[['all','All'],['live','Live seminars'],['cert','Certification'],['res','Residential'],['online','Online']];
 const esc=s=>s.replace(/&/g,'&amp;');
 document.getElementById('homeIndex').innerHTML=PROGRAMMES.map((p,i)=>`<li${p.sig?' class="sig"':''}><a href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="no">${String(i+1).padStart(2,'0')}</span><span class="nm">${esc(p.n)}</span><span class="fm">${p.f}</span><span class="ds">${p.d}</span></a></li>`).join('');
 const groups=[...new Set(PROGRAMMES.map(p=>p.g))];
 document.getElementById('progGroups').innerHTML=groups.map(g=>`<div class="pgroup"><h3>${g}</h3><div class="cards">${PROGRAMMES.filter(p=>p.g===g).map(p=>`<a class="card" href="${p.url}" ${p.url.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="fm">${p.f}</span><h4>${esc(p.n)}</h4><p>${p.d}</p><span class="go">Discover<i aria-hidden="true">→</i></span></a>`).join('')}</div></div>`).join('');
-const book=b=>`<a class="book" href="#library"><div class="cover"><div class="vol ${b.c}"><small>Sneh Desai</small><b>${esc(b.t)}</b></div></div><h3>${esc(b.t)}</h3><p><span>${b.k}</span><b>${b.p}</b></p></a>`;
+const book=(b)=>{const i=BOOKS.indexOf(b);return `<a class="book" href="#book" data-b="${i}"><div class="cover"><div class="vol ${b.c}"><small>Sneh Desai</small><b>${esc(b.t)}</b></div></div><h3>${esc(b.t)}</h3><p><span>${b.k}</span><b>${b.p}</b></p></a>`};
+/* events */
+const ext=u=>u.startsWith('http')?' target="_blank" rel="noopener"':'';
+document.getElementById('evList').innerHTML=EVENTS.map(e=>`<li class="ev" data-g="${e.g}"><div class="when"><b>${e.d}</b><span>${e.mo}</span></div><div><h3>${esc(e.n)}</h3><p class="meta">${e.f} · ${e.where}</p></div><div class="act"><span class="${ST[e.st][1]}">${ST[e.st][0]}</span><a class="btn ${e.st==='out'?'btn-brass':'btn-line'}" href="${e.url}"${ext(e.url)}>${e.cta}</a></div></li>`).join('');
+const evF=document.getElementById('evFilters');
+evF.innerHTML=EVF.map(([k,l],i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
+evF.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; evF.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); document.querySelectorAll('.ev').forEach(li=>li.hidden=b.dataset.k!=='all'&&li.dataset.g!==b.dataset.k);});
+/* book page */
+let curBook=0, qty=1;
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+function renderBook(){
+  const b=BOOKS[curBook];
+  document.getElementById('pdpCover').innerHTML=`<div class="vol ${b.c}"><small>Sneh Desai</small><b>${esc(b.t)}</b></div>`;
+  document.getElementById('pdpTitle').textContent=b.t;
+  document.getElementById('pdpPrice').textContent=inr(b.v);
+  document.getElementById('pdpMrp').textContent=b.m?`MRP ${inr(b.m)}`:'';
+  document.getElementById('pdpKind').textContent=b.k;
+  qty=1; document.getElementById('qVal').textContent=qty;
+  document.getElementById('moreShelf').innerHTML=BOOKS.filter((_,i)=>i!==curBook).slice(0,4).map(book).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-b]'); if(!a) return; curBook=+a.dataset.b; if(location.hash==='#book'){ e.preventDefault(); renderBook(); window.scrollTo(0,0); }});
+document.getElementById('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);document.getElementById('qVal').textContent=qty});
+document.getElementById('qPlus').addEventListener('click',()=>{qty=Math.min(20,qty+1);document.getElementById('qVal').textContent=qty});
+/* cart: kept in this browser only */
+let cart=[]; try{cart=JSON.parse(localStorage.getItem('concept-cart')||'[]').filter(x=>BOOKS[x.i])}catch(e){cart=[]}
+const saveCart=()=>{try{localStorage.setItem('concept-cart',JSON.stringify(cart))}catch(e){}};
+function renderCart(){
+  const n=cart.reduce((a,x)=>a+x.q,0), sub=cart.reduce((a,x)=>a+x.q*BOOKS[x.i].v,0);
+  document.getElementById('cartCount').textContent=n;
+  document.getElementById('cartBtn').setAttribute('aria-label',`Open cart, ${n} item${n===1?'':'s'}`);
+  document.getElementById('cartItems').innerHTML=cart.map((x,k)=>{const b=BOOKS[x.i];return `<li class="ci"><div class="vol ${b.c}"><small>Sneh Desai</small><b>${esc(b.t)}</b></div><div><h3>${esc(b.t)}</h3><div class="qty" role="group" aria-label="Quantity of ${esc(b.t)}"><button type="button" data-k="${k}" data-d="-1" aria-label="One fewer">−</button><output>${x.q}</output><button type="button" data-k="${k}" data-d="1" aria-label="One more">+</button></div></div><div class="r"><b>${inr(x.q*b.v)}</b><button class="rm" type="button" data-rm="${k}">Remove</button></div></li>`}).join('');
+  document.getElementById('cartEmpty').hidden=cart.length>0;
+  document.getElementById('cartFoot').hidden=cart.length===0;
+  document.getElementById('cartSub').textContent=inr(sub);
+  document.getElementById('cartMsg').textContent='';
+}
+function addToCart(i,q){const x=cart.find(c=>c.i===i); if(x) x.q=Math.min(20,x.q+q); else cart.push({i,q}); saveCart(); renderCart();}
+const cartEl=document.getElementById('cart'), scrim=document.getElementById('cartScrim');
+function openCart(o){document.body.classList.toggle('cart-open',o); cartEl.setAttribute('aria-hidden',String(!o)); scrim.hidden=!o; if(o) document.getElementById('cartClose').focus();}
+document.getElementById('cartBtn').addEventListener('click',()=>openCart(true));
+document.getElementById('cartClose').addEventListener('click',()=>openCart(false));
+scrim.addEventListener('click',()=>openCart(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cart-open')) openCart(false)});
+document.getElementById('pdpAdd').addEventListener('click',()=>{addToCart(curBook,qty); openCart(true);});
+document.getElementById('pdpBuy').addEventListener('click',()=>{addToCart(curBook,qty); openCart(true);});
+document.getElementById('cartItems').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.rm!==undefined) cart.splice(+b.dataset.rm,1); else {const x=cart[+b.dataset.k]; x.q=Math.min(20,Math.max(0,x.q+ +b.dataset.d)); if(!x.q) cart.splice(+b.dataset.k,1);}
+  saveCart(); renderCart();});
+document.getElementById('cartCheckout').addEventListener('click',()=>{document.getElementById('cartMsg').textContent='Concept only: in the build this opens the WooCommerce checkout.'});
+document.getElementById('cartItems').closest('aside').querySelector('.cart-empty a').addEventListener('click',()=>openCart(false));
+renderCart(); renderBook();
 document.getElementById('homeShelf').innerHTML=BOOKS.slice(0,4).map(book).join('');
 document.getElementById('fullShelf').innerHTML=BOOKS.map(book).join('');
 
@@ -651,7 +901,7 @@ addEventListener('resize',()=>{ if(innerWidth!==lastW){ measure(); draw(cur); } 
 if(camImg.complete) syncFlight(); else camImg.addEventListener('load',syncFlight,{once:true});
 
 /* ---------- views (hash routing) ---------- */
-const VIEWS=['home','programmes','signature-event','story','library'];
+const VIEWS=['home','programmes','events','signature-event','story','library','book','contact'];
 const views=[...document.querySelectorAll('.view')];
 const menuLinks=[...document.querySelectorAll('.menu a')];
 function route(){
@@ -664,12 +914,14 @@ function route(){
   else window.scrollTo(0,0);
   armReveal(); onScroll();
   if(v==='home') requestAnimationFrame(syncFlight);
+  if(v==='book') renderBook();
+  openCart(false);
 }
 addEventListener('hashchange',route);
 
 /* ---------- header and mobile menu ---------- */
 const top=document.getElementById('top'), burger=document.getElementById('burger');
-function onScroll(){ top.classList.toggle('solid', scrollY>40); }
+function onScroll(){ top.classList.toggle('solid', scrollY>40 || location.hash==='#book'); }   /* the book page opens on ivory, so its header starts solid */
 addEventListener('scroll',onScroll,{passive:true});
 burger.addEventListener('click',()=>{ const o=!document.body.classList.contains('nav-open'); document.body.classList.toggle('nav-open',o); burger.setAttribute('aria-expanded',String(o)); burger.setAttribute('aria-label',o?'Close menu':'Open menu'); });
 document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }));
@@ -690,11 +942,12 @@ function armReveal(){
 document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{
   e.preventDefault();
   const email=f.querySelector('input[type=email]').value.trim(), ok=f.querySelector('.ok');
-  ok.textContent=/.+@.+\..+/.test(email)?(f.dataset.form==='waitlist'?'Concept only: in the live site this adds you to the waitlist.':'Concept only: in the live site, lesson one goes to '+email+'.'):'Enter an email address, for example name@example.com.';
+  ok.textContent=/.+@.+\..+/.test(email)?(f.dataset.form==='contact'?'Concept only: in the live site this message goes to support@snehworld.com.':f.dataset.form==='waitlist'?'Concept only: in the live site this adds you to the waitlist.':'Concept only: in the live site, lesson one goes to '+email+'.'):'Enter an email address, for example name@example.com.';
 }));
 
 route();
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
