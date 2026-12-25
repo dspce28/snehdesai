@@ -1,4 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sneh Desai Website Concept</title>
+<meta name="claude:search" content="A clickable website concept for a life coach and author: a scroll-driven drone flight over a seafront city at dusk that ends on the coach with arms raised under the headline Change Your Life, then pages for a sold-out signature event with a waitlist, the story, nine programmes and a book library. Dark night chapters alternate with ivory ones, set in a high-contrast serif with brass accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,51 +85,58 @@ body.nav-open .drawer{opacity:1;visibility:visible;transform:none;transition:opa
 .view[hidden]{display:none!important}
 
 /* ---------- hero ---------- */
-/* desktop: Sneh stands centre-right over the bay; the words live in a darkened left column so nothing crosses him */
-.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:center;overflow:hidden;background:var(--night)}
-.hero .bg{position:absolute;inset:0}
-.hero .bg img{position:absolute;left:0;top:0;width:128%;max-width:none;height:100%;object-fit:cover;object-position:50% 30%}   /* wider than the screen so Sneh sits right of the words */
-.hero .bg::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(8,9,14,.9) 0%,rgba(8,9,14,.62) 26%,rgba(8,9,14,0) 46%),
-  linear-gradient(180deg,rgba(8,9,14,.5) 0%,rgba(8,9,14,0) 18%,rgba(8,9,14,0) 70%,var(--night) 100%)}
-.hero .inner{position:relative;width:100%;padding-block:120px 72px}
-.hero .copy{max-width:min(520px,38vw)}
-.hero .eyebrow{color:var(--brass-hi);margin-bottom:22px}
-.hero h1{font-size:clamp(64px,8.2vw,128px);line-height:.9;letter-spacing:-.03em}
-.hero h1 em{display:block;color:var(--ivory)}
-.hero .sub{margin-top:30px}
-.hero .sub p{margin:0 0 28px;max-width:34ch;color:rgba(244,241,234,.82);font-size:18px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .ribbon{position:relative;border-top:1px solid var(--hair-d);background:var(--night)}
 .ribbon .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
 .ribbon b{font-weight:500;color:var(--ivory)}
 .badge{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--brass);color:var(--brass-hi);font-size:11px;letter-spacing:.2em}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
 .ribbon .link{margin-left:auto;color:var(--ivory)}
-/* phone: the photo sits on top, the words sit below it on night; no text over Sneh */
+
+/* ---------- the flight: a scroll-driven drone move over Mumbai ----------
+   One photo, moved only with transform on its own layer: no filters, no blur, no blending, so phones stay smooth. */
+.flight{position:relative;height:330svh;background:var(--night)}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--night)}
+.cam{position:absolute;left:50%;top:50%;will-change:transform;transform-origin:50% 50%}
+.cam img{display:block;width:100%;height:100%;max-width:none}
+.cam .sneh{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 100%}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,14,.6) 0%,rgba(8,9,14,0) 22%,rgba(8,9,14,0) 62%,rgba(8,9,14,.85) 100%)}
+.tshade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(8,9,14,.88) 0%,rgba(8,9,14,.55) 28%,rgba(8,9,14,0) 48%)}
+.bars i{position:absolute;left:0;right:0;height:11svh;background:#000;will-change:transform}
+.bars .t{top:0;transform-origin:top}.bars .b{bottom:0;transform-origin:bottom}
+.caps{position:absolute;left:0;right:0;bottom:15svh;pointer-events:none}
+.cap{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:0;margin:0;opacity:0;will-change:opacity,transform}
+@media (min-width:860px){.cap{left:max(48px,env(safe-area-inset-left,0px))}}
+@media (min-width:1376px){.cap{left:calc((100vw - var(--max))/2 + 48px)}}
+.cap .label{display:block;color:var(--brass-hi);margin-bottom:10px}
+.cap b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.01em}
+.ftitle{position:absolute;inset:0;display:flex;align-items:center;opacity:0;will-change:opacity,transform;pointer-events:none}
+.ftitle.live{pointer-events:auto}
+.ftitle .copy{max-width:min(520px,38vw)}
+.ftitle .eyebrow{color:var(--brass-hi);margin-bottom:22px}
+.ftitle h1{font-size:clamp(64px,8.2vw,128px);line-height:.9;letter-spacing:-.03em}
+.ftitle h1 em{display:block}
+.ftitle p{margin:28px 0 28px;max-width:34ch;color:rgba(244,241,234,.82);font-size:18px}
+.ftitle .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cue{position:absolute;left:50%;bottom:calc(11svh + 18px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(244,241,234,.7)}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--brass),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.presents{position:absolute;left:0;right:0;top:calc(11svh + 96px);text-align:center;pointer-events:none;will-change:opacity}
+.presents .label{color:rgba(244,241,234,.8)}
+.mob-after{display:none}
 @media (max-width:760px){
-  .hero{display:block;min-height:0}
-  .hero .bg{position:relative;height:min(64svh,560px)}
-  .hero .bg img{position:static;width:100%;height:100%;object-position:50% 18%}
-  .hero .bg::after{background:linear-gradient(180deg,rgba(8,9,14,.55) 0%,rgba(8,9,14,0) 22%,rgba(8,9,14,0) 62%,var(--night) 100%)}
-  .hero .inner{padding-block:0 40px;margin-top:-56px}
-  .hero .copy{max-width:none}
-  .hero h1{font-size:clamp(58px,17vw,86px)}
-  .hero h1 span{display:inline}
-  .hero h1 em{display:inline}
-  .hero .ctas .btn{flex:1 1 auto}
+  .flight{height:300svh}
+  .ftitle{align-items:flex-start;padding-top:96px}
+  .ftitle .copy{max-width:none}
+  .ftitle h1{font-size:clamp(56px,16vw,84px)}
+  .ftitle h1 em{display:inline}
+  .ftitle p,.ftitle .ctas{display:none}
+  .tshade{background:linear-gradient(180deg,rgba(8,9,14,.75) 0%,rgba(8,9,14,.35) 30%,rgba(8,9,14,0) 45%)}
+  .mob-after{display:block;padding-block:28px 36px;background:var(--night)}
+  .mob-after p{margin:0 0 22px;color:rgba(244,241,234,.82)}
+  .mob-after .ctas{display:flex;flex-direction:column;gap:10px}
   .ribbon .link{margin-left:0}
 }
-
-/* entrance: plays once on load, opacity + transform only */
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero .bg img{animation:settle 2.6s cubic-bezier(.2,.7,.2,1) both}
-.hero .eyebrow{animation:rise 1s .25s cubic-bezier(.2,.7,.2,1) both}
-.hero h1 span{display:block;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
-.hero h1 span:nth-child(1){animation-delay:.4s}
-.hero h1 span:nth-child(2){animation-delay:.55s}
-.hero .sub{animation:rise 1s .85s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.flight{height:100svh}}
 
 /* scroll reveal: only for elements that start below the fold, so the page is complete at rest */
 .reveal-pending{opacity:0;transform:translateY(22px)}
@@ -307,6 +320,8 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
   .reveal-pending{opacity:1;transform:none}
 }
 </style>
+</head>
+<body>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -329,19 +344,30 @@ footer{background:var(--night);border-top:1px solid var(--hair-d);padding-block:
 <main>
 <!-- ================= HOME ================= -->
 <div class="view" data-view="home">
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="bg">
-      <picture><source media="(max-width:760px)" srcset="img/hero-mobile.webp"><img src="img/hero.webp" alt="Sneh Desai seen from behind with both arms raised, looking out over Marine Drive in Mumbai at dusk" fetchpriority="high"></picture>
-    </div>
-    <div class="wrap inner"><div class="copy">
-      <div class="eyebrow label">Life coach · Author · Mentor</div>
-      <h1 id="heroTitle"><span>Change </span><span><em>Your Life</em></span></h1>
-      <div class="sub">
+  <section class="flight" id="flight" aria-labelledby="heroTitle">
+    <div class="stick">
+      <div class="cam" id="cam"><img src="img/city.webp" alt="Marine Drive and the Queen's Necklace in Mumbai at dusk" fetchpriority="high"><img class="sneh" id="snehLayer" src="img/sneh.webp" alt="Sneh Desai seen from behind with both arms raised"></div>
+      <div class="shade"></div><div class="tshade" id="tshade"></div>
+      <div class="bars" aria-hidden="true"><i class="t" id="barT"></i><i class="b" id="barB"></i></div>
+      <div class="presents" id="presents" aria-hidden="true"><span class="label">Sneh Desai presents</span></div>
+      <div class="caps" aria-hidden="true">
+        <p class="cap" data-in="0.02" data-out="0.27"><span class="label">Mumbai</span><b>Marine Drive at dusk</b></p>
+        <p class="cap" data-in="0.29" data-out="0.53"><span class="label">25 – 27 December 2026</span><b>Jio World Convention Centre</b></p>
+        <p class="cap" data-in="0.55" data-out="0.72"><span class="label">The signature event</span><b>Three days, live</b></p>
+      </div>
+      <div class="ftitle" id="ftitle"><div class="wrap" style="width:100%"><div class="copy">
+        <div class="eyebrow label">Life coach · Author · Mentor</div>
+        <h1 id="heroTitle">Change <em>Your Life</em></h1>
         <p>Twenty-six years of turning rooms full of strangers into rooms full of breakthroughs.</p>
         <div class="ctas"><a class="btn btn-brass" href="#programmes">Explore programmes</a><a class="btn btn-line" href="#lessons" data-scroll="lessons">10 free lessons</a></div>
-      </div>
-    </div></div>
+      </div></div></div>
+      <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </div>
   </section>
+  <div class="mob-after"><div class="wrap">
+    <p>Twenty-six years of turning rooms full of strangers into rooms full of breakthroughs.</p>
+    <div class="ctas"><a class="btn btn-brass" href="#programmes">Explore programmes</a><a class="btn btn-line" href="#lessons" data-scroll="lessons">10 free lessons</a></div>
+  </div></div>
   <div class="ribbon"><div class="wrap">
     <span class="badge">Sold out</span>
     <span><b>Change Your Life</b> · 25–27 Dec 2026 · Jio World Convention Centre, Mumbai</span>
@@ -556,6 +582,67 @@ const book=b=>`<a class="book" href="#library"><div class="cover"><div class="vo
 document.getElementById('homeShelf').innerHTML=BOOKS.slice(0,4).map(book).join('');
 document.getElementById('fullShelf').innerHTML=BOOKS.map(book).join('');
 
+
+/* ---------- the flight ---------- */
+const flight=document.getElementById('flight'), cam=document.getElementById('cam'), camImg=cam.querySelector('img');
+const caps=[...document.querySelectorAll('.cap')], ftitle=document.getElementById('ftitle'), tshade=document.getElementById('tshade');
+const sneh=document.getElementById('snehLayer'), barT=document.getElementById('barT'), barB=document.getElementById('barB'), cue=document.getElementById('cue'), presents=document.getElementById('presents');
+const IMG_R=2000/1412;
+const reduceMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// camera keyframes: scale, focus point (fraction of the photo) and a slight drone bank
+const PATH_WIDE=[{p:0,s:2.7,x:.17,y:.62,r:-2.4},{p:.3,s:2.3,x:.46,y:.55,r:-1.2},{p:.56,s:1.85,x:.72,y:.48,r:.8},{p:.8,s:1.25,x:.4,y:.5,r:0},{p:1,s:1.25,x:.4,y:.5,r:0}];
+const PATH_TALL=[{p:0,s:2.3,x:.16,y:.6,r:-2.4},{p:.3,s:1.9,x:.46,y:.55,r:-1.2},{p:.56,s:1.55,x:.74,y:.48,r:.8},{p:.8,s:1,x:.505,y:.5,r:0},{p:1,s:1,x:.505,y:.5,r:0}];
+let vw=0,vh=0,W=0,H=0,top0=0,span=1,cur=0,target=0,running=false,lastW=0;
+const ease=t=>t*t*(3-2*t), clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function measure(){
+  vw=innerWidth; vh=flight.querySelector('.stick').clientHeight;
+  if(vw/vh>IMG_R){W=vw;H=vw/IMG_R}else{H=vh;W=vh*IMG_R}
+  cam.style.width=W+'px'; cam.style.height=H+'px'; cam.style.marginLeft=(-W/2)+'px'; cam.style.marginTop=(-H/2)+'px';
+  top0=flight.getBoundingClientRect().top+scrollY; span=Math.max(1,flight.offsetHeight-vh); lastW=vw;
+}
+function pose(p){
+  const path=vw<761?PATH_TALL:PATH_WIDE; let i=0; while(i<path.length-2&&p>path[i+1].p)i++;
+  const a=path[i],b=path[i+1],t=ease(clamp((p-a.p)/(b.p-a.p),0,1)), L=k=>a[k]+(b[k]-a[k])*t;
+  const s=L('s'), mx=Math.max(0,(W*s-vw)/2), my=Math.max(0,(H*s-vh)/2);
+  const tx=clamp((.5-L('x'))*W*s,-mx,mx), ty=clamp((.5-L('y'))*H*s,-my,my);
+  cam.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)}) rotate(${L('r').toFixed(3)}deg)`;
+}
+function fade(el,p,a,b){ // in over the first 30% of [a,b], out over the last 30%
+  const w=(b-a)*.3; const o=p<a||p>b?0:Math.min(1,(p-a)/w,(b-p)/w);
+  el.style.opacity=o.toFixed(3); el.style.transform=`translate3d(0,${((1-o)*18).toFixed(1)}px,0)`;
+}
+function draw(p){
+  pose(p);
+  caps.forEach(c=>fade(c,p,+c.dataset.in,+c.dataset.out));
+  const t=ease(clamp((p-.72)/.14,0,1));
+  ftitle.style.opacity=t.toFixed(3); ftitle.style.transform=`translate3d(0,${((1-t)*24).toFixed(1)}px,0)`; ftitle.classList.toggle('live',t>.5);
+  tshade.style.opacity=t.toFixed(3);
+  // Sneh rises into frame as the camera settles, overshoots a touch and lands
+  const r=clamp((p-.6)/.26,0,1), lift=r<.8?(1-Math.pow(1-r/.8,3))*1.025:1.025-.025*ease((r-.8)/.2);
+  sneh.style.opacity=clamp((p-.6)/.06,0,1).toFixed(3); sneh.style.transform=`translate3d(0,${((1-lift)*62).toFixed(2)}%,0)`;
+  const bar=1-ease(clamp(p/.18,0,1)); barT.style.transform=barB.style.transform=`scaleY(${bar.toFixed(3)})`;
+  cue.style.opacity=(1-clamp(p/.05,0,1)).toFixed(3); presents.style.opacity=(1-clamp(p/.08,0,1)).toFixed(3);
+}
+function tick(){
+  cur+=(target-cur)*.12;
+  if(Math.abs(target-cur)<.0004){cur=target;running=false}
+  draw(cur);
+  if(running) requestAnimationFrame(tick);
+}
+function onFlightScroll(){
+  if(flight.closest('.view').hidden) return;
+  target=clamp((scrollY-top0)/span,0,1);
+  if(reduceMo){cur=target=1;draw(1);return}
+  if(!running){running=true;requestAnimationFrame(tick)}
+}
+function syncFlight(){
+  measure();
+  cur=target=reduceMo?1:clamp((scrollY-top0)/span,0,1); draw(cur);
+}
+addEventListener('scroll',onFlightScroll,{passive:true});
+addEventListener('resize',()=>{ if(innerWidth!==lastW){ measure(); draw(cur); } });  // ignore height-only changes from the phone's address bar
+if(camImg.complete) syncFlight(); else camImg.addEventListener('load',syncFlight,{once:true});
+
 /* ---------- views (hash routing) ---------- */
 const VIEWS=['home','programmes','signature-event','story','library'];
 const views=[...document.querySelectorAll('.view')];
@@ -569,6 +656,7 @@ function route(){
   if(h==='lessons'){ document.getElementById('lessons').scrollIntoView(); }
   else window.scrollTo(0,0);
   armReveal(); onScroll();
+  if(v==='home') requestAnimationFrame(syncFlight);
 }
 addEventListener('hashchange',route);
 
@@ -601,3 +689,5 @@ document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('subm
 route();
 })();
 </script>
+</body>
+</html>
